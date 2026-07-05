@@ -1,0 +1,48 @@
+from tkinter import *
+from tkinter import messagebox
+
+# Create the main window
+root = Tk()
+root.title("To-Do List")
+root.geometry("400x500")
+
+# Function to add a task
+def add_task():
+    task = entry.get()
+
+    if task != "":
+        listbox.insert(END, task)
+        entry.delete(0, END)
+    else:
+        messagebox.showwarning("Warning", "Please enter a task!")
+
+# Function to delete a selected task
+def delete_task():
+    try:
+        selected = listbox.curselection()[0]
+        listbox.delete(selected)
+    except:
+        messagebox.showwarning("Warning", "Select a task first!")
+
+# Heading
+label = Label(root, text="TO-DO LIST", font=("Arial", 18, "bold"))
+label.pack(pady=10)
+
+# Entry box
+entry = Entry(root, width=30, font=("Arial", 14))
+entry.pack(pady=10)
+
+# Add Task Button
+add_btn = Button(root, text="Add Task", command=add_task)
+add_btn.pack(pady=5)
+
+# Listbox to display tasks
+listbox = Listbox(root, width=35, height=12, font=("Arial", 12))
+listbox.pack(pady=10)
+
+# Delete Task Button
+delete_btn = Button(root, text="Delete Task", command=delete_task)
+delete_btn.pack(pady=5)
+
+# Run the application
+root.mainloop()
